@@ -1,0 +1,25 @@
+extends layout
+
+block content
+    h1 Chat nhóm
+    form#join-form
+        label(for="username") Tên hiển thị
+        input#username(type="text" name="username" maxlength="24" required)
+        button#join-button(type="submit" disabled) Vào phòng
+        p#join-status(role="status") Đang kết nối…
+    section#chat-panel(hidden)
+        p#room-status(role="status") Đang cập nhật số người…
+        ul#messages(aria-live="polite")
+        //- Bài 4: ai đang nhập (chỉ tên, không có nội dung)
+        p#typing-status(aria-live="polite")
+        form#chat-form
+            label(for="chat-text") Tin nhắn
+            input#chat-text(type="text" maxlength="500" required aria-describedby="char-count")
+            button#send-button(type="submit" disabled) Gửi
+            //- Bài 3: số ký tự đang nhập
+            p#char-count 0/500 ký tự
+        p#chat-status(role="status")
+        //- Bài 2: nằm ngoài chat-form nên không gửi form tin nhắn
+        button#leave-button(type="button") Rời phòng
+    script(src="/socket.io/socket.io.js" defer)
+    script(src="/js/chat.js" defer)

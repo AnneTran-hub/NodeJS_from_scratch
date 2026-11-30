@@ -1,0 +1,55 @@
+extends ../layout
+
+block content
+    .py-3.py-md-4
+        nav.mb-4(aria-label="Đường dẫn")
+            ol.breadcrumb
+                li.breadcrumb-item
+                    a(href="/") Trang chủ
+                li.breadcrumb-item
+                    a(href="/admin") Quản trị
+                li.breadcrumb-item.active(aria-current="page") Quản lý đơn hàng
+        h1.h3.mb-3 Quản lý đơn hàng
+
+        //- Lọc theo trạng thái bằng link GET ?status=...
+        nav.mb-4(aria-label="Lọc theo trạng thái")
+            ul.nav.nav-pills.flex-wrap.gap-1
+                li.nav-item
+                    a.nav-link(href="/admin/orders" class=!status ? 'active' : '' aria-current=!status ? 'page' : false)
+                        | Tất cả (#{totalCount})
+                each s in orderStatus.STATUSES
+                    li.nav-item
+                        a.nav-link(href='/admin/orders?status=' + s class=status === s ? 'active' : '' aria-current=status === s ? 'page' : false)
+                            | #{orderStatus.label(s)} (#{countBy[s] || 0})
+
+        if orders.length
+            .table-responsive
+                table.table.table-hover.align-middle
+                    thead.table-light
+                        tr
+                            th(scope="col") Mã đơn
+                            th(scope="col") Người mua
+                            th(scope="col") Ngày đặt
+                            th.text-end(scope="col") Tổng tiền
+                            th(scope="col") Trạng thái
+                    tbody
+                        each o in orders
+                            tr
+                                td
+                                    a.font-monospace(href='/admin/orders/' + o._id)= String(o._id)
+                                td
+                                    if o.user
+                                        div= o.user.name
+                                        small.text-secondary= o.user.email
+                                    else
+                                        span.text-secondary Tài khoản đã xóa
+                                td= new Date(o.createdAt).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })
+                                td.text-end #{o.total.toLocaleString('vi-VN')} đ
+                                td
+                                    span.badge(class=orderStatus.badge(o.status))= orderStatus.label(o.status)
+            p.small.text-secondary Hiển thị tối đa 100 đơn mới nhất.
+        else
+            p.text-secondary Không có đơn hàng nào#{status ? ' ở trạng thái "' + orderStatus.label(status) + '"' : ''}.
+        a.btn.btn-outline-primary.mt-3(href="/admin")
+            i.bi.bi-arrow-left.me-2
+            | Về trang quản trị

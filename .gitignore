@@ -1,0 +1,18 @@
+node_modules/
+.env
+uploads/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+
+# Bí mật: mọi file .env thật (chỉ commit .env.example không có giá trị)
+.env.*
+!.env.example
+*.backup
+
+# Ảnh chụp màn hình bài nộp (có thể chứa dữ liệu thật, URL nội bộ)
+screenshots/
+
+# File nén bài nộp (tên file là mã số học viên)
+*.zip

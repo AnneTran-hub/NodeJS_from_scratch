@@ -1,0 +1,34 @@
+extends ../layout
+
+block content
+    .py-3.py-md-4
+        nav.mb-4(aria-label="Đường dẫn")
+            ol.breadcrumb
+                li.breadcrumb-item
+                    a(href="/") Trang chủ
+                li.breadcrumb-item
+                    a(href="/admin") Quản trị
+                li.breadcrumb-item.active(aria-current="page") Quản lý người dùng
+        h1.h3.mb-4 Quản lý người dùng
+        if users && users.length
+            .table-responsive
+                table.table.table-hover.align-middle
+                    thead.table-light
+                        tr
+                            th(scope="col") Họ tên
+                            th(scope="col") Email
+                            th(scope="col") Vai trò
+                            th(scope="col") Ngày tạo
+                    tbody
+                        each u in users
+                            tr
+                                td.fw-medium= u.name
+                                td= u.email
+                                td
+                                    span.badge(class=u.role === 'admin' ? 'bg-danger' : 'bg-secondary')= u.role
+                                td= u.createdAt ? new Date(u.createdAt).toLocaleDateString('vi-VN') : '—'
+        else
+            p.text-secondary Chưa có người dùng nào.
+        a.btn.btn-outline-primary.mt-3(href="/admin")
+            i.bi.bi-arrow-left.me-2
+            | Về trang quản trị

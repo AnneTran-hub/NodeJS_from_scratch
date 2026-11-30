@@ -1,0 +1,48 @@
+extends ../layout
+
+block content
+    - const account = typeof user !== 'undefined' && user ? user : null
+    - const summary = typeof stats !== 'undefined' && stats ? stats : {}
+    - const entries = typeof books !== 'undefined' && Array.isArray(books) ? books : []
+    .py-3.py-md-4
+        p.text-primary.fw-semibold.mb-2 Khu vực quản trị
+        h1.h2.mb-3 Quản trị LinhKien.vn
+        if account
+            p.text-secondary Xin chào quản trị viên #{account.name}.
+        .row.g-3.my-3
+            .col-sm-6
+                .card.border-0.shadow-sm.rounded-4.h-100
+                    .card-body.p-4
+                        h2.h6.text-secondary Tổng số sách
+                        p.h2.mb-0= typeof summary.books === 'number' ? summary.books : 'Chưa có dữ liệu'
+            .col-sm-6
+                .card.border-0.shadow-sm.rounded-4.h-100
+                    .card-body.p-4
+                        h2.h6.text-secondary Tổng số người dùng
+                        p.h2.mb-2= typeof summary.users === 'number' ? summary.users : 'Chưa có dữ liệu'
+                        a#admin-users-link.small(href="/admin/users") Xem danh sách người dùng
+        section.card.border-0.shadow-sm.rounded-4.mt-4(aria-labelledby="admin-books-heading")
+            .card-body.p-4
+                h2#admin-books-heading.h5.mb-3 Sách mới nhất
+                if entries.length
+                    .table-responsive
+                        table.table.align-middle.mb-0
+                            caption 10 sách được thêm gần đây nhất.
+                            thead
+                                tr
+                                    th(scope="col") Tên sách
+                                    th(scope="col") Tác giả
+                                    th(scope="col") Thể loại
+                            tbody
+                                each book in entries
+                                    tr
+                                        td
+                                            a(href="/book/" + book._id)= book.title
+                                        td= book.author
+                                        td= book.category || '—'
+                else
+                    p.text-secondary.mb-0 Chưa có sách nào.
+        .d-flex.flex-wrap.gap-2.mt-4
+            a#admin-orders.btn.btn-primary(href="/admin/orders") Quản lý đơn hàng
+            a#admin-users.btn.btn-primary(href="/admin/users") Quản lý người dùng
+            a#admin-home.btn.btn-outline-primary(href="/") Về trang chủ

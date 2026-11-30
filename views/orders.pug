@@ -1,0 +1,19 @@
+extends layout
+
+block content
+    h1 Đơn hàng của tôi
+    p
+        a(href="/book") Chọn sách
+        |  ·
+        a(href="/cart") Giỏ hàng
+    if orders.length
+        ul.list-group
+            each order in orders
+                li.list-group-item
+                    a(href='/orders/' + order._id)= String(order._id)
+                    p.mb-0
+                        | #{order.total.toLocaleString('vi-VN')} đ ·
+                        span.badge(class=orderStatus.badge(order.status))= orderStatus.label(order.status)
+                        |  · #{new Date(order.createdAt).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' })}
+    else
+        p Bạn chưa có đơn hàng nào.

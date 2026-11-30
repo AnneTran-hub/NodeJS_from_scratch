@@ -1,0 +1,33 @@
+extends ../layout
+
+block content
+    - const values = typeof old !== 'undefined' && old ? old : {}
+    - const formError = typeof error !== 'undefined' ? error : null
+    .row.justify-content-center.py-3.py-md-4
+        .col-md-8.col-lg-6
+            .card.border-0.shadow-sm.rounded-4
+                .card-body.p-4.p-md-5
+                    p.small.text-secondary.mb-1 Bước 2/2
+                    h1.h3.mb-2 Xác thực email
+                    p.text-secondary.mb-4
+                        | Mã OTP đã được gửi tới
+                        strong= values.email || 'email của bạn'
+                        | . Nhập mã và đặt mật khẩu để hoàn tất đăng ký.
+                    if formError
+                        #verify-error.alert.alert-danger(role="alert")= formError
+                    form#verify-form(method="POST" action="/register/verify")
+                        input(type="hidden" name="email" value=values.email)
+                        .mb-3
+                            label.form-label(for="verify-otp") Mã OTP (6 chữ số)
+                            input#verify-otp.form-control(type="text" name="otp" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="one-time-code")
+                        .mb-3
+                            label.form-label(for="verify-password") Mật khẩu
+                            input#verify-password.form-control(type="password" name="password" required minlength="8" autocomplete="new-password" aria-describedby="password-help")
+                            #password-help.form-text Tối thiểu 8 ký tự và tối đa 72 byte UTF-8.
+                        .mb-4
+                            label.form-label(for="verify-confirm") Nhập lại mật khẩu
+                            input#verify-confirm.form-control(type="password" name="confirm" required minlength="8" autocomplete="new-password")
+                        button#verify-submit.btn.btn-primary.w-100(type="submit") Hoàn tất đăng ký
+                    p.text-center.small.mt-4.mb-0
+                        | Chưa nhận được mã?
+                        a(href="/register") Đăng ký lại để gửi mã mới
